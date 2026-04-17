@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('renders connect wallet button', () => {
+render(<App />);
+
+const buttonElement = screen.getByText(/connect wallet/i);
+expect(buttonElement).toBeInTheDocument();
 });

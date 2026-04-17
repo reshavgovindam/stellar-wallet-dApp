@@ -1,13 +1,9 @@
-const reportWebVitals = onPerfEntry => {
-  if (onPerfEntry && onPerfEntry instanceof Function) {
-    import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
-      getCLS(onPerfEntry);
-      getFID(onPerfEntry);
-      getFCP(onPerfEntry);
-      getLCP(onPerfEntry);
-      getTTFB(onPerfEntry);
-    });
-  }
+const reportWebVitals = (callback) => {
+if (typeof callback !== "function") return;
+
+import("web-vitals").then((metrics) => {
+Object.values(metrics).forEach((fn) => fn(callback));
+});
 };
 
 export default reportWebVitals;
